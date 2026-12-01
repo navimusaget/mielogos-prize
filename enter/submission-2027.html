@@ -68,6 +68,12 @@
       <h1>2027 submission form</h1>
       <p>Complete the form below to enter the 2027 MIELOGOS Literary Prize. Please check the work, credits and review copy carefully before submitting.</p>
       <div id="intake-standby-status" role="status" style="padding:18px 22px;margin:18px 0">Submissions are not yet open. Please return after official activation.</div>
+    </div>
+  </section>
+
+  <section id="official-intake-section" class="section intake-section" hidden inert style="display:none">
+    <div class="container intake-shell">
+      <aside class="intake-progress" aria-label="Submission sections">
         <div class="status-pill gold">2027 Entry</div>
         <ol>
           <li><a href="#contact">Contact</a></li>
@@ -646,16 +652,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   },true);
   async function initializeOfficialForm(){
-    const form=byId('prize-intake-form'), button=byId('production-submit'), note=byId('intake-standby-status');
+    const form=byId('prize-intake-form'), button=byId('production-submit'), note=byId('intake-standby-status'), section=byId('official-intake-section');
     try {
       const {c}=await MLP.initCommon();
       activeCycle=c;
       if(!intakeAllowed()) return;
+      section.hidden=false; section.removeAttribute('inert'); section.style.removeProperty('display');
       form.hidden=false; form.removeAttribute('inert'); form.style.removeProperty('display');
       button.disabled=false;
       note.textContent='Submissions are open. A technical receipt is not formal acknowledgement.';
       await recoverReceiptOnPageLoad();
     } catch(err) {
+      section.hidden=true; section.setAttribute('inert',''); section.style.display='none';
       form.hidden=true; form.setAttribute('inert',''); form.style.display='none'; button.disabled=true;
       note.textContent='Submission status could not be verified. Please return later.';
     }
