@@ -28,7 +28,7 @@
 <p><a href="/enter/">← Back to both submission options</a></p>
 </div></section>
 <section class="section"><div class="container email-shell">
-<div id="email-route-status" class="email-route-status" role="status" aria-live="polite"><strong>PUBLIC DRESS REHEARSAL — EMAIL TEST ROUTE.</strong><p>Only synthetic messages with [QA TEST ONLY] subjects, fake author details and example.invalid contacts. The official 2027 cycle opens on 1 February 2027. Do not email real entries or real manuscripts.</p></div>
+<div id="email-route-status" class="email-route-status" role="status" aria-live="polite"><strong>Email submission is not currently open.</strong><p>These instructions are for advance reference. Do not send an entry until the Prize formally activates intake.</p></div>
 <section class="method-instructions" aria-labelledby="email-heading">
       <p class="eyebrow">Email submission · Instructions</p>
       <h2 id="email-heading">How to submit by email</h2>
@@ -66,9 +66,9 @@
       <p>Before sending, read the <a href="/eligibility/">Eligibility</a>, <a href="/entrant-guide/">Entrant Guide</a>, <a href="/terms/">Terms of Entry</a> and <a href="/privacy/">Privacy Notice</a>. Email submission is an authorized entry route only after MIELOGOS formally activates it during the applicable submission period.</p>
     </section>
 <div class="email-compose-box">
-<h3>Try the synthetic email submission route</h3>
+<h3>Submit by email</h3>
 <p>Include the completed entry details and the final review copy. Verify that all attachments are included before sending to the official Prize mailbox.</p>
-<a class="button gold disabled" id="email-compose" aria-disabled="true">Compose synthetic QA email</a>
+<a class="button gold disabled" id="email-compose" aria-disabled="true">Compose email entry</a>
 <p>A technical receipt confirms only delivery of specified materials. Formal acknowledgement of the competition version follows administrative verification.</p>
 </div>
 <p class="email-back"><a href="/enter/">← Return to submission methods</a></p>
@@ -80,14 +80,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   const status = document.getElementById('email-route-status');
   if (!compose || !status) return;
   try {
-    // Explicit TESTING mode: mailbox is an operator-driven route, not an
-    // automated official acknowledgement. Keep all test data synthetic.
-    const allowed = true;
-    if (allowed) {
-      compose.href = 'mailto:prize@mielogos.com?subject=%5BQA%20TEST%20ONLY%5D%20MLP27%20Email%20Rehearsal&body=%5BQA%20TEST%20ONLY%5D%0AContact%3A%20QA%20Sample%20Author%0AReply%20address%3A%20qa%40example.invalid%0AWork%3A%20%5BQA%20TEST%20ONLY%5D%20Synthetic%20Work%0A%0APlease%20attach%20only%20a%20fictitious%20QA%20manuscript%20and%20the%20test%20entry%20details.';
+    const {c}=await MLP.initCommon();
+    if (MLP.intakeOpen(c)) {
+      compose.href = 'mailto:prize@mielogos.com?subject='+encodeURIComponent('MIELOGOS Prize 2027 — Email Entry — [Work Title]');
       compose.classList.remove('disabled');
       compose.removeAttribute('aria-disabled');
-      status.innerHTML = '<strong>PUBLIC DRESS REHEARSAL — EMAIL TEST OPEN.</strong><p>Only fake author details and QA files. Email registration is recorded manually by the operator. No real submissions are accepted before February 2027.</p>';
+      status.innerHTML = '<strong>Email submission is open.</strong><p>Complete the entry details and attach the final review copy. Formal acknowledgement follows verification.</p>';
+      compose.addEventListener('click',e=>{if(!MLP.intakeOpen(c)){e.preventDefault();compose.removeAttribute('href');compose.classList.add('disabled');compose.setAttribute('aria-disabled','true');status.textContent='Email intake is closed.';}});
     } else {
       status.innerHTML = '<strong>Email submission is not currently open.</strong><p>The instructions below are for advance reference. Do not send an entry before the Prize formally activates this route.</p>';
     }

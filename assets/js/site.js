@@ -38,10 +38,17 @@ const MLP = (() => {
     return 'complete';
   }
 
+  function intakeOpen(c, now=new Date()){
+    if(!c || c.current!==true || c.year!==2027 || c.submission_url!=='/enter/') return false;
+    const time=now.getTime();
+    return Number.isFinite(time) && time>=Date.UTC(2027,1,1) && time<Date.UTC(2027,5,1)
+      && state(c,now)==='open';
+  }
+
   function stateLabel(s,c){
     return ({
       preopen:`Submissions open ${fmtDate(c.submission_open)}`,
-      open:'Submissions open',
+      open:intakeOpen(c)?'Submissions open':'Submissions not yet activated',
       reading:'Submissions closed · Reading in progress',
       longlist:'Longlist announced',
       shortlist:'Shortlist announced',
@@ -447,7 +454,7 @@ const MLP = (() => {
   loadAuditCss();
 
   return {
-    get,currentCycle,state,stateLabel,fmtDate,esc,
+    get,currentCycle,state,intakeOpen,stateLabel,fmtDate,esc,
     recognitionLevels,hasRecognitionLevel,highestRecognitionLevel,
     initCommon,addGetInvolvedLink,addContactLinks
   };
