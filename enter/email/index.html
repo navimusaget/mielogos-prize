@@ -32,8 +32,8 @@
 <section class="method-instructions" aria-labelledby="email-heading">
       <p class="eyebrow">Email submission · Instructions</p>
       <h2 id="email-heading">How to submit by email</h2>
-      <p><a href="/enter/method/MIELOGOS_2027_Email_Entry_Template.txt">Download the simple email-entry template (.txt)</a> — fill it in, attach it with your final review copy, and send it to the official Prize address. You may alternatively copy the answers into your email body.</p>
-      <p>Use the official Prize address <strong class="method-address">prize@mielogos.com</strong> and the subject line <strong>MIELOGOS Prize 2027 — Email Entry — [Work Title]</strong>. Send the details below in the message body or in a plain-text attachment, along with the review copy. Please do not email passports, home addresses, full prompt histories, or other unnecessary personal information.</p>
+      <p><a class="button gold" href="/enter/method/MIELOGOS_2027_Email_Entry_Form.pdf" download>Download the fillable email entry form (PDF)</a></p><p>Complete every required field and confirmation in the PDF, save it, reopen it to check the saved answers, and attach it to your email along with your final review copy. Use a PDF reader that supports interactive forms; do not print to PDF or flatten the form.</p>
+      <p>Use the official Prize address <strong class="method-address">prize@mielogos.com</strong> and the subject line <strong>MIELOGOS Prize 2027 — Email Entry — [Work Title]</strong>. Submit the completed PDF entry form as an attachment, together with the review copy. Please do not email passports, home addresses, full prompt histories, or other unnecessary personal information.</p>
 
       <h3>Required entry information</h3>
       <ol>
@@ -49,7 +49,7 @@
       <div class="method-rule"><strong>Important for large files:</strong> the Prize's file limit is not a guarantee that email providers will accept attachments of that size. If your message cannot be delivered with the file attached, contact the Prize before the deadline to request an expressly authorized private transfer arrangement. Do not publish your manuscript through an unrestricted or publicly shared link. A request for another transfer arrangement is not itself a completed submission.</div>
 
       <h3>Required confirmations</h3>
-      <p>Include an explicit affirmative statement addressing <strong>each</strong> of the following:</p>
+      <p>Check the corresponding boxes in the PDF form to affirm <strong>each</strong> applicable statement:</p>
       <ul class="method-checks">
         <li>I confirm that I have sufficient rights and permissions to enter the work, and that the information I provide is accurate and offered in good faith.</li>
         <li>I accept the 2027 Terms of Entry, acknowledge the Privacy Notice, authorize the disclosed AI-assisted processing used by the Prize, and understand that no particular AI provider, model or human-only processing route is guaranteed.</li>
@@ -67,7 +67,7 @@
     </section>
 <div class="email-compose-box">
 <h3>Submit by email</h3>
-<p>Include the completed entry details and the final review copy. Verify that all attachments are included before sending to the official Prize mailbox.</p>
+<p>Attach the completed PDF entry form and the final review copy. Verify that all attachments are included before sending to the official Prize mailbox.</p>
 <a class="button gold disabled" id="email-compose" aria-disabled="true">Compose email entry</a>
 <p>A technical receipt confirms only delivery of specified materials. Formal acknowledgement of the competition version follows administrative verification.</p>
 </div>
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       compose.href = 'mailto:prize@mielogos.com?subject='+encodeURIComponent('MIELOGOS Prize 2027 — Email Entry — [Work Title]');
       compose.classList.remove('disabled');
       compose.removeAttribute('aria-disabled');
-      status.innerHTML = '<strong>Email submission is open.</strong><p>Complete the entry details and attach the final review copy. Formal acknowledgement follows verification.</p>';
+      status.innerHTML = '<strong>Email submission is open.</strong><p>Attach the completed PDF entry form and the final review copy. Formal acknowledgement follows verification.</p>';
       compose.addEventListener('click',e=>{if(!MLP.intakeOpen(c)){e.preventDefault();compose.removeAttribute('href');compose.classList.add('disabled');compose.setAttribute('aria-disabled','true');status.textContent='Email intake is closed.';}});
     } else {
       status.innerHTML = '<strong>Email submission is not currently open.</strong><p>The instructions below are for advance reference. Do not send an entry before the Prize formally activates this route.</p>';
