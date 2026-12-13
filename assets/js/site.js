@@ -281,6 +281,30 @@ const MLP = (() => {
     });
   }
 
+  // Frequently Asked Questions: accessible from every page, including mobile navigation.
+  function addFaqLinks(){
+    document.querySelectorAll('.primary-nav').forEach(nav=>{
+      if(nav.querySelector('a[href="/faq/"]')) return;
+      const a=document.createElement('a');
+      a.href='/faq/';
+      a.textContent='FAQ';
+      a.setAttribute('aria-label','Frequently Asked Questions');
+      const enter=nav.querySelector('.enter-button');
+      if(enter) nav.insertBefore(a,enter);
+      else nav.appendChild(a);
+    });
+    document.querySelectorAll('.footer-col').forEach(col=>{
+      if(col.querySelector('h4')?.textContent.trim()!=='Current cycle' ||
+         col.querySelector('a[href="/faq/"]')) return;
+      const a=document.createElement('a');
+      a.href='/faq/';
+      a.textContent='FAQ — Common questions';
+      const enter=col.querySelector('a[href="/enter/"]');
+      if(enter) enter.after(a);
+      else col.appendChild(a);
+    });
+  }
+
   function addPositioningLink(){
     document.querySelectorAll('.footer-col').forEach(col=>{
       const h=col.querySelector('h4');
@@ -456,11 +480,11 @@ const MLP = (() => {
   return {
     get,currentCycle,state,intakeOpen,stateLabel,fmtDate,esc,
     recognitionLevels,hasRecognitionLevel,highestRecognitionLevel,
-    initCommon,addGetInvolvedLink,addContactLinks
+    initCommon,addGetInvolvedLink,addContactLinks,addFaqLinks
   };
 })();
 
-document.addEventListener('DOMContentLoaded',()=>{MLP.addGetInvolvedLink();MLP.addContactLinks();MLP.initCommon().catch(console.error)});
+document.addEventListener('DOMContentLoaded',()=>{MLP.addGetInvolvedLink();MLP.addContactLinks();MLP.addFaqLinks();MLP.initCommon().catch(console.error)});
 
 // Cloudflare Web Analytics - independent of MLP initialization.
 (function loadCloudflareAnalytics() {
