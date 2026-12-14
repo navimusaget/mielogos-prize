@@ -188,11 +188,11 @@
           <div class="field file-field">
             <span>Review copy <b>*</b></span>
             <div class="file-picker-row">
-              <input class="native-file-input" name="review_file" id="review-file" type="file" required accept=".epub,.pdf,.docx,application/epub+zip,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+              <input class="native-file-input" name="review_file" id="review-file" type="file" required accept=".pdf,application/pdf">
               <label class="button" for="review-file">Choose review copy</label>
               <span class="file-selection-status" id="review-file-name" aria-live="polite">No file selected</span>
             </div>
-            <small id="review-file-meta">EPUB or PDF primary; DOCX fallback where layout is not constitutive.</small>
+            <small id="review-file-meta">PDF only · optimized for screen reading; searchable where text-based.</small>
           </div>
           <div class="notice compact"><strong>Please check before sending.</strong><p>Correct work? Correct file? Complete file? Final version? Opens correctly? Correct title and author credit?</p></div>
         </section>
@@ -404,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function metaType(file, cover) {
     const ext = (file.name.match(/\.([^.]+)$/) || [,''])[1].toLowerCase();
     if (cover) return file.type || ({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'}[ext] || '');
-    return file.type || ({pdf:'application/pdf',epub:'application/epub+zip',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}[ext] || 'application/octet-stream');
+    return file.type || (ext==='pdf' ? 'application/pdf' : 'application/octet-stream');
   }
 
   async function sha256File(file) {
@@ -425,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (getValue(form,'symbiotic_declaration').length < 40) throw new Error('Provide at least 40 characters for the Symbiotic Authorship declaration.');
     const review=byId('review-file')?.files?.[0];
     const cover=byId('cover-image')?.files?.[0] || null;
-    if (!review || !/\.(epub|pdf|docx)$/i.test(review.name)) throw new Error('Review file must be EPUB, PDF or DOCX.');
+    if (!review || !/\.pdf$/i.test(review.name) || (review.type && review.type!=='application/pdf')) throw new Error('Review file must be PDF (.pdf).');
     const graphic=getValue(form,'category')==='GRAPHIC_HYBRID_EXPERIMENTAL';
     if (review.size < 1 || review.size > (graphic?50:10)*MiB) throw new Error('Review file exceeds its category size limit.');
     if (cover) {

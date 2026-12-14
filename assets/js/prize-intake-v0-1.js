@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   function fmtBytes(n){ return n<MiB?`${Math.round(n/1024)} KiB`:`${(n/MiB).toFixed(2)} MiB`; }
   function syncReviewMeta(){
     const f=reviewFile.files[0];
-    if(!f){reviewMeta.textContent='EPUB or PDF primary; DOCX fallback where layout is not constitutive.';return;}
+    if(!f){reviewMeta.textContent='PDF only · optimized for screen reading; searchable where text-based.';return;}
     if(!category.value){
       reviewMeta.textContent=`${f.name} · ${fmtBytes(f.size)} · select a category to determine the applicable limit`;
       return;
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     return Number(m[1]);
   }
 
-  function extAllowed(name){ return /\.(epub|pdf|docx)$/i.test(name||''); }
+  function extAllowed(name){ return /\.pdf$/i.test(name||''); }
 
   function clearInvalid(){ document.querySelectorAll('.invalid-field').forEach(el=>el.classList.remove('invalid-field')); }
   function flag(el){ if(el) el.classList.add('invalid-field'); }
@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
     const rf=reviewFile.files[0];
     if(rf){
-      if(!extAllowed(rf.name)){errors.push('Review copy must use EPUB, PDF or DOCX for ordinary intake.');flag(reviewFile);}
+      if(!extAllowed(rf.name)){errors.push('Review copy must be PDF (.pdf) for ordinary intake.');flag(reviewFile);}
       if(!category.value){errors.push('Select a category before validating the review-copy limit.');flag(category);}
       else if(rf.size>capForCategory()){errors.push(`Review copy exceeds the ${Math.round(capForCategory()/MiB)} MB limit for the selected category.`);flag(reviewFile);}
     }
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   form.addEventListener('reset',()=>{
     setTimeout(()=>{
       authorsList.innerHTML=''; addAuthor(); syncRole(); syncTranslation(); syncCategory();
-      coverAuthorityBox.hidden=true; reviewMeta.textContent='EPUB or PDF primary; DOCX fallback where layout is not constitutive.';
+      coverAuthorityBox.hidden=true; reviewMeta.textContent='PDF only · optimized for screen reading; searchable where text-based.';
       coverMeta.textContent='Do not upload a cover unless you have authority for Prize publicity use.';
       declarationCount.textContent='0'; result.className='validation-result'; result.innerHTML=''; clearInvalid();
     },0);
