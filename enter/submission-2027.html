@@ -231,7 +231,7 @@
 
             <label class="checkline">
               <input type="checkbox" name="terms_privacy_processing_bundle" required>
-              <span><strong>Terms, privacy &amp; processing.</strong> I accept the applicable 2027 Terms of Entry, acknowledge the Privacy Notice, authorize the disclosed AI-assisted processing used by the Prize, and understand that no particular provider, model or human-only processing route is guaranteed. <b>*</b></span>
+              <span><strong>Terms, privacy &amp; processing.</strong> I accept the <a href="/terms/" target="_blank" rel="noopener">2027 Terms of Entry v0.7</a>, acknowledge the <a href="/privacy/" target="_blank" rel="noopener">Privacy Notice v0.6</a>, authorize the disclosed AI-assisted processing used by the Prize, and understand that no particular provider, model or human-only processing route is guaranteed. <b>*</b></span>
             </label>
 
             <label class="checkline">
@@ -469,6 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cover_publicity_authority:cover?checked(form,'cover_publicity_authority'):false,
       rights_and_authority_confirm:bundle1,accuracy_good_faith_confirm:bundle1,
       terms_acceptance:bundle2,privacy_notice_ack:bundle2,
+      entry_terms_version:'2027-TERMS-v0.7',entry_privacy_version:'PRIVACY-v0.6',
       ...(checked(form,'mailing_consent')?{mailing_consent:true,mailing_consent_version:'MLP_MAILING_V1'}:{}),
       ai_processing_authorization:bundle2,no_provider_guarantee_ack:bundle2,
       review_copy_final_confirm:checked(form,'review_copy_final_confirm')
