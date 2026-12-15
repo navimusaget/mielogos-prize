@@ -234,6 +234,11 @@
               <span><strong>Terms, privacy &amp; processing.</strong> I accept the applicable 2027 Terms of Entry, acknowledge the Privacy Notice, authorize the disclosed AI-assisted processing used by the Prize, and understand that no particular provider, model or human-only processing route is guaranteed. <b>*</b></span>
             </label>
 
+            <label class="checkline">
+              <input type="checkbox" name="mailing_consent">
+              <span><strong>Prize news (optional).</strong> I agree to receive occasional emails from Navi Musaget, operating the MIELOGOS Literary Prize, about future competition cycles, announcements and literary opportunities. I may unsubscribe at any time by contacting prize@mielogos.com. My choice does not affect eligibility or judging.</span>
+            </label>
+
             <label class="checkline final-check">
               <input type="checkbox" name="review_copy_final_confirm" required>
               <span><strong>Final review copy.</strong> The attached review copy is the version I intend to have judged. <b>*</b></span>
@@ -464,6 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
       cover_publicity_authority:cover?checked(form,'cover_publicity_authority'):false,
       rights_and_authority_confirm:bundle1,accuracy_good_faith_confirm:bundle1,
       terms_acceptance:bundle2,privacy_notice_ack:bundle2,
+      ...(checked(form,'mailing_consent')?{mailing_consent:true,mailing_consent_version:'MLP_MAILING_V1'}:{}),
       ai_processing_authorization:bundle2,no_provider_guarantee_ack:bundle2,
       review_copy_final_confirm:checked(form,'review_copy_final_confirm')
     };
