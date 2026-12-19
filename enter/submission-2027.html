@@ -10,6 +10,17 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/prize-intake-v0-1.css">
   <style>
+    .intake-shell{display:block;max-width:860px}
+    .intake-section{padding-top:24px}
+    .form-section{padding-bottom:22px;margin-bottom:22px}
+    .form-section h2,.form-actions h2{font-size:clamp(23px,3vw,30px);margin-bottom:10px}
+    .form-help{margin-bottom:14px}
+    .field{margin-bottom:12px}
+    .field-grid{gap:12px}
+    .entry-extra{margin:12px 0;padding:10px 12px;border:1px solid var(--rule)}
+    .entry-extra summary{cursor:pointer;font-weight:600}
+    .entry-extra[open] summary{margin-bottom:12px}
+    .author-card{padding:14px}
     .native-file-input{
       position:absolute;
       width:1px;
@@ -73,7 +84,7 @@
 
   <section id="official-intake-section" class="section intake-section" hidden inert style="display:none">
     <div class="container intake-shell">
-      <aside class="intake-progress" aria-label="Submission sections">
+      <aside class="intake-progress" aria-label="Submission sections" hidden style="display:none">
         <div class="status-pill gold">2027 Entry</div>
         <ol>
           <li><a href="#contact">Contact</a></li>
@@ -90,8 +101,7 @@
 
       <form id="prize-intake-form" class="intake-form" novalidate autocomplete="off" hidden inert style="display:none">
         <section class="form-section" id="contact">
-          <p class="section-kicker">01 · Contact</p>
-          <h2>Who should we contact?</h2>
+          <h2>Contact and authors</h2>
           <p class="form-help">Private administrative correspondence only. You do not need to provide a civil name, postal address, phone number or ID document.</p>
           <div class="field-grid two">
             <label class="field"><span>Administrative contact name <b>*</b></span><input name="administrative_contact_name" required maxlength="140"></label>
@@ -111,15 +121,13 @@
         </section>
 
         <section class="form-section" id="authors">
-          <p class="section-kicker">02 · Credited authors</p>
-          <h2>Human authorship</h2>
+          <h2>Credited human authors</h2>
           <p class="form-help">List every credited participating human author in the order the credit should appear. Each credited participating human author is counted separately for the two-work submission limit.</p>
           <div id="authors-list"></div>
           <button class="mini-button" type="button" id="add-author">+ Add another credited author</button>
         </section>
 
         <section class="form-section" id="work">
-          <p class="section-kicker">03 · The work</p>
           <h2>Work details</h2>
           <div class="field-grid two">
             <label class="field"><span>Title <b>*</b></span><input name="work_title" required maxlength="300" aria-describedby="work-title-help"><small id="work-title-help">Maximum 300 characters.</small></label>
@@ -143,16 +151,16 @@
             <small id="translator-information-count" aria-live="polite">0 / 1,200 characters</small>
           </label>
           </div>
+          <details class="entry-extra"><summary>Additional collaboration information (optional)</summary>
           <label class="field"><span>Collaboration information <span class="optional">optional, where relevant</span></span>
             <textarea name="collaboration_information" rows="3" maxlength="1600" aria-describedby="collaboration-information-help collaboration-information-count" placeholder="Only information needed to understand the credited collaboration; do not provide a complete creative history."></textarea>
             <small id="collaboration-information-help">Maximum 1,600 characters including spaces.</small>
             <small id="collaboration-information-count" aria-live="polite">0 / 1,600 characters</small>
-          </label>
+          </label></details>
         </section>
 
         <section class="form-section" id="release">
-          <p class="section-kicker">04 · Public release</p>
-          <h2>How did the work enter public circulation?</h2>
+          <h2>Publication</h2>
           <p class="form-help">The Founding Cycle covers qualifying public release in 2024–2026. A URL is not required if another independently verifiable reference is more appropriate.</p>
           <div class="field-grid two">
             <label class="field"><span>Controlling public-release date or year <b>*</b></span><input name="controlling_public_release_date_or_year" required maxlength="10" placeholder="YYYY or YYYY-MM-DD"></label>
@@ -163,27 +171,26 @@
             <small id="public-release-reference-help">Maximum 1,000 characters.</small>
             <small id="public-release-reference-count" aria-live="polite">0 / 1,000 characters</small>
           </label>
+          <details class="entry-extra"><summary>Revised edition (if applicable)</summary>
           <label class="field"><span>Revised-edition note <span class="optional">only if eligibility relies on a materially revised edition</span></span>
             <textarea name="revised_edition_note" rows="3" maxlength="1600" aria-describedby="revised-edition-help revised-edition-count"></textarea>
             <small id="revised-edition-help">Maximum 1,600 characters including spaces.</small>
             <small id="revised-edition-count" aria-live="polite">0 / 1,600 characters</small>
-          </label>
+          </label></details>
         </section>
 
         <section class="form-section" id="symbiotic">
-          <p class="section-kicker">05 · Symbiotic Authorship</p>
-          <h2>Tell us how the work came into being.</h2>
+          <h2>How you created the work with AI</h2>
           <p class="form-help">Give a good-faith account of how human–AI interaction materially affected the creation or development of this work. We do not ask for percentages, prompt counts, complete chats or a model inventory.</p>
           <label class="field"><span>Symbiotic Authorship declaration <b>*</b></span>
-            <textarea name="symbiotic_declaration" required rows="8" maxlength="8000" aria-describedby="symbiotic-declaration-help declaration-count-wrap" placeholder="Describe the creative relation and its material effect on the work."></textarea>
+            <textarea name="symbiotic_declaration" required rows="4" maxlength="8000" aria-describedby="symbiotic-declaration-help declaration-count-wrap" placeholder="Describe the creative relation and its material effect on the work."></textarea>
             <small id="symbiotic-declaration-help">Maximum 8,000 characters including spaces. Focus on the creative relation and its material effect on the work.</small>
             <small id="declaration-count-wrap"><span id="declaration-count">0</span> / 8,000 characters</small>
           </label>
         </section>
 
         <section class="form-section" id="files">
-          <p class="section-kicker">06 · Review copy</p>
-          <h2>The version you want judged</h2>
+          <h2>Upload manuscript</h2>
           <div class="file-rule" id="file-rule">Select a category to see the applicable file limit.</div>
           <div class="field file-field">
             <span>Review copy <b>*</b></span>
@@ -198,14 +205,14 @@
         </section>
 
         <section class="form-section" id="publicity">
-          <p class="section-kicker">07 · Publicity material</p>
-          <h2>Synopsis and optional cover</h2>
+          <h2>Synopsis</h2>
           <label class="field"><span>Short synopsis <b>*</b></span>
-            <textarea name="synopsis" id="synopsis" required rows="5" maxlength="2400" aria-describedby="synopsis-help synopsis-count"></textarea>
+            <textarea name="synopsis" id="synopsis" required rows="3" maxlength="2400" aria-describedby="synopsis-help synopsis-count"></textarea>
             <small id="synopsis-help">Maximum 2,400 characters including spaces (roughly 350–400 words). Please provide a concise synopsis, not an excerpt or manuscript text.</small>
             <small id="synopsis-count" aria-live="polite">0 / 2,400 characters</small>
           </label>
           <label class="checkline"><input type="checkbox" name="synopsis_publicity_authority" required><span>I authorize MIELOGOS to use this submitted synopsis for Prize publicity and recognition materials if appropriate. <b>*</b></span></label>
+          <details class="entry-extra"><summary>Upload cover (optional)</summary>
           <div class="field file-field">
             <span>Cover image <span class="optional">optional</span></span>
             <div class="file-picker-row">
@@ -217,12 +224,11 @@
           </div>
           <div id="cover-authority-box" class="conditional-box" hidden>
             <label class="checkline"><input type="checkbox" name="cover_publicity_authority"><span>I confirm that I have authority to permit MIELOGOS to use this cover image for Prize publicity and archive purposes. <b>*</b></span></label>
-          </div>
+          </div></details>
         </section>
 
         <section class="form-section" id="confirmations">
-          <p class="section-kicker">08 · Confirmations</p>
-          <h2>Before you submit</h2>
+          <h2>Confirm and submit</h2>
           <div class="confirmation-stack">
             <label class="checkline">
               <input type="checkbox" name="authority_accuracy_bundle" required>
@@ -320,6 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
     coverMeta.textContent = f.name + ' · ' + mib + ' MiB · maximum 2 MB';
   });
 
+  form.addEventListener('invalid', event => { const panel=event.target.closest('details'); if(panel) panel.open=true; }, true);
   updateSynopsisCount();
   updateVisibleCounters();
   updateFileSelectionLabels();
